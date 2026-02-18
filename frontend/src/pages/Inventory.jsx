@@ -19,7 +19,10 @@ export function Inventory() {
 
   const fetchProducts = () => {
     api.products.list()
-      .then(res => setProducts(res.data))
+      .then(res => {
+        console.log('Products fetched:', res.data)
+        setProducts(res.data)
+      })
       .catch(err => console.error('Error fetching products:', err))
       .finally(() => setLoading(false))
   }
@@ -62,6 +65,15 @@ export function Inventory() {
 
   return (
     <div className="inventory-container">
+      <div className="inventory-nav">
+        <button 
+          className="back-home-btn"
+          onClick={() => window.location.href = '/'}
+        >
+          ← Back to Home
+        </button>
+      </div>
+
       <header className="inventory-header">
         <h1>📦 Inventory Management</h1>
         <button 
@@ -145,8 +157,8 @@ export function Inventory() {
                 <td>{product.name}</td>
                 <td>{product.description}</td>
                 <td>₹{product.price}</td>
-                <td>
-                  <span className={`stock-badge ${product.stock < 5 ? 'low' : ''}`}>
+                <td className="stock-cell">
+                  <span className={`stock-badge ${product.stock < 10 ? 'low' : ''}`}>
                     {product.stock}
                   </span>
                 </td>
